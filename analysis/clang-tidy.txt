@@ -1,0 +1,7 @@
+[1/6] Processing file C:\Users\sokol\OneDrive\Рабочий стол\my_progrmms\3 сем\ОСИ\kp\src\pow2.c.
+[2/6] Processing file C:\Users\sokol\OneDrive\Рабочий стол\my_progrmms\3 сем\ОСИ\kp\src\buddy.c.
+[3/6] Processing file C:\Users\sokol\OneDrive\Рабочий стол\my_progrmms\3 сем\ОСИ\kp\src\util.c.
+[4/6] Processing file C:\Users\sokol\OneDrive\Рабочий стол\my_progrmms\3 сем\ОСИ\kp\src\demo.c.
+[5/6] Processing file C:\Users\sokol\OneDrive\Рабочий стол\my_progrmms\3 сем\ОСИ\kp\src\test.c.
+[6/6] Processing file C:\Users\sokol\OneDrive\Рабочий стол\my_progrmms\3 сем\ОСИ\kp\src\bench.c.
+exit code: 0

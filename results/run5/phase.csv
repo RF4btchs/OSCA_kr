@@ -1,0 +1,9 @@
+keep,allocator,free,reused
+none,pow2,64.00,0.00
+none,buddy,62.00,60.54
+1 of 256,pow2,63.75,0.00
+1 of 256,buddy,61.75,52.97
+1 of 64,pow2,63.00,0.00
+1 of 64,buddy,61.03,30.27
+1 of 2,pow2,32.00,0.00
+1 of 2,buddy,31.00,0.00

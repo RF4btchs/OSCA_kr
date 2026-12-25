@@ -1,0 +1,61 @@
+Arena 64 MB, TSC tick 0.527 ns
+
+1. Utilization, % (requested bytes / arena)
+sizes            alloc       fill    in blocks    steady
+2^n              pow2       50.0%        50.0%     49.0%
+2^n              buddy      96.9%       100.0%     96.3%
+2^n+1            pow2       50.1%        50.1%     49.2%
+2^n+1            buddy      48.5%        50.1%     48.2%
+uniform 1..256   pow2       63.7%        63.7%     63.1%
+uniform 1..256   buddy      72.4%        74.7%     72.3%
+uniform 1..4096  pow2       73.9%        73.9%     71.4%
+uniform 1..4096  buddy      72.5%        74.9%     72.5%
+log 16..4096     pow2       72.9%        72.9%     63.9%
+log 16..4096     buddy      72.7%        75.1%     72.2%
+
+2. Phase change: 100-byte blocks freed, then 4000-byte ones
+kept blocks      alloc        free, MB  got as 4000 B, MB
+none             pow2             64.0                0.0
+none             buddy            62.0               60.5
+1 of 256         pow2             63.7                0.0
+1 of 256         buddy            61.8               53.0
+1 of 64          pow2             63.0                0.0
+1 of 64          buddy            61.0               30.3
+1 of 2           pow2             32.0                0.0
+1 of 2           buddy            31.0                0.0
+
+3. Speed, ns per operation (median of 101 runs)
+   size blocks alloc   alloc fresh   alloc warm    alloc seq     free   alloc+free
+     16  20000 pow2            3.1          5.5          5.2      4.7          3.6
+     16  20000 buddy           5.6          5.3          5.4     14.7         23.6
+     48  20000 pow2            3.4          8.7          8.3      6.2          3.6
+     48  20000 buddy           5.4          5.4          5.5     15.5         20.9
+    100  20000 pow2            4.1         11.7         11.2      8.7          3.5
+    100  20000 buddy           6.4          5.8          5.6     19.0         18.2
+    200  20000 pow2           10.4         28.4         12.5     17.2          3.4
+    200  20000 buddy          11.7          7.6          5.5     20.2         15.8
+    500  20000 pow2           24.2         85.5         43.9     50.5          3.5
+    500  20000 buddy          34.4         22.2         12.2     31.1         15.4
+   1000  20000 pow2           21.8         13.2         11.7     14.5          3.4
+   1000  20000 buddy          26.2          8.9          5.4     24.9         10.7
+   2000  16384 pow2           20.3         13.8         12.3      9.7          3.5
+   2000  16384 buddy          24.3          9.5          6.1     25.5          8.6
+   4000   8192 pow2            6.3         12.2         12.1     14.9          3.7
+   4000   8192 buddy           9.8          6.6          6.3     27.2          6.1
+   8000   4096 pow2            4.3         10.9         10.9      6.9          3.6
+   8000   4096 buddy           7.4          6.2          6.0     24.5          5.7
+  16000   2048 pow2            4.1          9.4          9.4      6.6          3.4
+  16000   2048 buddy           6.3          6.0          5.9     23.7          6.1
+  64000    512 pow2            5.2          4.8          4.7      8.1          3.5
+  64000    512 buddy           7.9          6.5          6.3     21.4          5.7
+
+4. Mixed load: 200000 operations, sizes log 16..4096
+pow2   4.2 ns per operation
+buddy  5.9 ns per operation
+
+Latency of single operations, ns
+alloc  op          p50      p90      p99    p99.9      max
+pow2   alloc         0        0       10       20      180
+pow2   free         10       10       10       20       20
+buddy  alloc         0       10       10       20       60
+buddy  free         10       10       20       30       60

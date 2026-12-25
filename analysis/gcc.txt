@@ -1,0 +1,7 @@
+src/pow2.c
+src/buddy.c
+src/util.c
+src/demo.c
+src/test.c
+src/bench.c
+done

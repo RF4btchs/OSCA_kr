@@ -1,0 +1,11 @@
+src\pow2.c:121:38: style: Parameter 'realMemory' can be declared as pointer to const [constParameterPointer]
+Allocator *createPow2Allocator(void *realMemory, size_t memory_size)
+                                     ^
+src\buddy.c:135:39: style: Parameter 'realMemory' can be declared as pointer to const [constParameterPointer]
+Allocator *createBuddyAllocator(void *realMemory, size_t memory_size)
+                                      ^
+src\demo.c:36:11: style: Variable 'big' can be declared as pointer to const [constVariablePointer]
+    void *big = mem_alloc(a, 30000);
+          ^
+nofile:0:0: information: Active checkers: 122/189 (use --checkers-report=<filename> to see details) [checkersReport]
+
